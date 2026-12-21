@@ -1,0 +1,293 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * ResQRoute design tokens
+ * Brand: Command Navy, Route Blue, Signal White.
+ * Semantic: emergency (critical), warning (serious), success (stable), info, neutral.
+ * Every semantic colour has: base (solid fill), -foreground (text on base),
+ * -subtle (tinted surface) and -strong (text/icon on subtle surface, >= 4.5:1).
+ */
+
+:root {
+  /* Fixed brand values (do not change with theme) */
+  --brand-navy: #0b1f3d;
+  --brand-blue: #1557e0;
+  --brand-white: #ffffff;
+  --brand-sky: #6f9cf2;
+
+  /* Surfaces */
+  --background: #f3f6fa;
+  --foreground: #0b1b33;
+  --card: #ffffff;
+  --card-foreground: #0b1b33;
+  --popover: #ffffff;
+  --popover-foreground: #0b1b33;
+  --navy: #0b1f3d;
+  --navy-foreground: #ffffff;
+  --overlay: rgb(7 17 31 / 0.55);
+
+  /* Brand roles */
+  --primary: #1557e0;
+  --primary-foreground: #ffffff;
+  --secondary: #e6edf8;
+  --secondary-foreground: #0b1f3d;
+  --muted: #eceff5;
+  --muted-foreground: #4a5873;
+  --accent: #e6edf8;
+  --accent-foreground: #0b1f3d;
+
+  /* Semantic states */
+  --emergency: #c8102e;
+  --emergency-foreground: #ffffff;
+  --emergency-subtle: #fdecee;
+  --emergency-strong: #9b0c23;
+
+  --warning: #e8a317;
+  --warning-foreground: #1f1400;
+  --warning-subtle: #fff4dc;
+  --warning-strong: #7a4300;
+
+  --success: #1e7f4f;
+  --success-foreground: #ffffff;
+  --success-subtle: #e4f3ea;
+  --success-strong: #135235;
+
+  --info: #1557e0;
+  --info-foreground: #ffffff;
+  --info-subtle: #e6edf8;
+  --info-strong: #0f3f9f;
+
+  --neutral: #6b7891;
+  --neutral-foreground: #ffffff;
+  --neutral-subtle: #eceff5;
+  --neutral-strong: #36425a;
+
+  --destructive: var(--emergency);
+
+  /* Lines and focus */
+  --border: #d6dde8;
+  --input: #b9c4d5;
+  --ring: #1557e0;
+
+  /* Data visualisation */
+  --chart-1: #1557e0;
+  --chart-2: #0b1f3d;
+  --chart-3: #5b8def;
+  --chart-4: #e8a317;
+  --chart-5: #c8102e;
+
+  /* Navigation rail (Dispatcher + Hospital) */
+  --sidebar: #0b1f3d;
+  --sidebar-foreground: #c9d4e6;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #0b1f3d;
+  --sidebar-accent: #15305a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1b355e;
+  --sidebar-ring: #5b8def;
+
+  /* Shape */
+  --radius: 0.5rem;
+
+  /* Elevation */
+  --elevation-1: 0 1px 2px rgb(11 31 61 / 0.06), 0 1px 1px rgb(11 31 61 / 0.04);
+  --elevation-2: 0 2px 4px rgb(11 31 61 / 0.06), 0 4px 12px rgb(11 31 61 / 0.08);
+  --elevation-3: 0 8px 24px rgb(11 31 61 / 0.12), 0 2px 6px rgb(11 31 61 / 0.08);
+  --elevation-4: 0 24px 48px rgb(11 31 61 / 0.2), 0 4px 12px rgb(11 31 61 / 0.12);
+  --elevation-emergency: 0 0 0 1px var(--emergency), 0 6px 20px rgb(200 16 46 / 0.25);
+}
+
+.dark {
+  --background: #07111f;
+  --foreground: #e6ecf5;
+  --card: #0d1a2d;
+  --card-foreground: #e6ecf5;
+  --popover: #112038;
+  --popover-foreground: #e6ecf5;
+  --navy: #050d18;
+  --navy-foreground: #e6ecf5;
+  --overlay: rgb(2 6 12 / 0.7);
+
+  --primary: #4c8dff;
+  --primary-foreground: #04101f;
+  --secondary: #16263f;
+  --secondary-foreground: #e6ecf5;
+  --muted: #13223a;
+  --muted-foreground: #9aa8bf;
+  --accent: #1a2d4b;
+  --accent-foreground: #e6ecf5;
+
+  --emergency: #ff5a6e;
+  --emergency-foreground: #1a0004;
+  --emergency-subtle: #3a0f18;
+  --emergency-strong: #ff97a4;
+
+  --warning: #f5b83d;
+  --warning-foreground: #1f1400;
+  --warning-subtle: #36280a;
+  --warning-strong: #f8cc6f;
+
+  --success: #3ccb7f;
+  --success-foreground: #03170c;
+  --success-subtle: #0c2e1d;
+  --success-strong: #79dea6;
+
+  --info: #4c8dff;
+  --info-foreground: #04101f;
+  --info-subtle: #12274a;
+  --info-strong: #9cc0ff;
+
+  --neutral: #7d8aa3;
+  --neutral-foreground: #07111f;
+  --neutral-subtle: #172740;
+  --neutral-strong: #c1cbdb;
+
+  --border: #1f3049;
+  --input: #2f4462;
+  --ring: #4c8dff;
+
+  --chart-1: #4c8dff;
+  --chart-2: #9cc0ff;
+  --chart-3: #3ccb7f;
+  --chart-4: #f5b83d;
+  --chart-5: #ff5a6e;
+
+  --sidebar: #050d18;
+  --sidebar-foreground: #9aa8bf;
+  --sidebar-primary: #4c8dff;
+  --sidebar-primary-foreground: #04101f;
+  --sidebar-accent: #13223a;
+  --sidebar-accent-foreground: #e6ecf5;
+  --sidebar-border: #16263f;
+  --sidebar-ring: #4c8dff;
+
+  --elevation-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --elevation-2: 0 2px 8px rgb(0 0 0 / 0.45);
+  --elevation-3: 0 8px 24px rgb(0 0 0 / 0.55);
+  --elevation-4: 0 24px 56px rgb(0 0 0 / 0.65);
+  --elevation-emergency: 0 0 0 1px var(--emergency), 0 6px 24px rgb(255 90 110 / 0.22);
+}
+
+@theme inline {
+  --font-sans: var(--font-public-sans), 'Public Sans', system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-overlay: var(--overlay);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-white: var(--brand-white);
+  --color-brand-sky: var(--brand-sky);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+
+  --color-emergency: var(--emergency);
+  --color-emergency-foreground: var(--emergency-foreground);
+  --color-emergency-subtle: var(--emergency-subtle);
+  --color-emergency-strong: var(--emergency-strong);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-strong: var(--warning-strong);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-strong: var(--success-strong);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-strong: var(--info-strong);
+  --color-neutral: var(--neutral);
+  --color-neutral-foreground: var(--neutral-foreground);
+  --color-neutral-subtle: var(--neutral-subtle);
+  --color-neutral-strong: var(--neutral-strong);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --shadow-elevation-1: var(--elevation-1);
+  --shadow-elevation-2: var(--elevation-2);
+  --shadow-elevation-3: var(--elevation-3);
+  --shadow-elevation-4: var(--elevation-4);
+  --shadow-emergency: var(--elevation-emergency);
+
+  --animate-live-pulse: live-pulse 1.6s ease-out infinite;
+
+  @keyframes live-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'tnum' 1, 'cv11' 1;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
